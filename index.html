@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula Tasks - 프리미엄 할 일 관리</title>
+    <meta name="description" content="현대적이고 직관적인 디자인의 프리미엄 할 일 관리 애플리케이션">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 배경 데코레이션 -->
+        <div class="bg-glow bg-glow-1"></div>
+        <div class="bg-glow bg-glow-2"></div>
+
+        <nav class="navbar">
+            <div class="logo">Nebula <span>Tasks</span></div>
+            <button id="add-task-btn" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                할 일 추가
+            </button>
+        </nav>
+
+        <main class="container">
+            <!-- 리스트 뷰 -->
+            <section id="list-view" class="view">
+                <header class="view-header">
+                    <h1>나의 할 일</h1>
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">전체</button>
+                        <button class="filter-btn" data-filter="pending">대기</button>
+                        <button class="filter-btn" data-filter="in-progress">진행</button>
+                        <button class="filter-btn" data-filter="completed">완료</button>
+                    </div>
+                </header>
+                <div id="task-grid" class="task-grid">
+                    <!-- 할 일 카드가 동적으로 생성됩니다 -->
+                </div>
+                <div id="empty-state" class="empty-state hidden">
+                    <p>등록된 할 일이 없습니다. 새로운 할 일을 추가해보세요!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- 상세/수정 모달 -->
+        <div id="task-modal" class="modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content glass">
+                <button class="modal-close">&times;</button>
+                <div id="modal-body">
+                    <!-- 상세 내용 또는 수정 폼이 여기에 들어갑니다 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
